@@ -1,0 +1,9 @@
+.af-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  color: var(--white);
+  background: var(--grad);
+}

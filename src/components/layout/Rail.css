@@ -1,0 +1,35 @@
+.af-rail {
+  position: fixed;
+  left: 26px;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 26px;
+}
+
+.af-rail-line {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--line));
+}
+
+.af-rail-icon {
+  color: var(--dim);
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+
+.af-rail-icon:hover {
+  color: var(--violet-soft);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1080px) {
+  .af-rail {
+    display: none;
+  }
+}

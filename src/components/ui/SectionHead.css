@@ -1,0 +1,27 @@
+.af-head {
+  margin-bottom: 52px;
+}
+
+.af-h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: -0.04em;
+  /* Títulos de seção quebram em duas linhas em telas estreitas, e aí a
+     cedilha de "Formação" encostava na linha de baixo. */
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* O limite é folga, não medida de leitura: em 54ch o lead quebrava em duas
+   linhas mesmo sobrando largura na seção. Em 92ch o mais longo dos leads (87
+   caracteres) cabe numa linha só no desktop, e a quebra volta a acontecer
+   sozinha quando a coluna encolhe — por volta de 820px de viewport. O teto
+   existe para um texto futuro mais longo não virar uma linha de 1240px. */
+.af-lead {
+  font-size: 14px;
+  color: var(--dim);
+  margin: 16px 0 0;
+  max-width: 92ch;
+  line-height: 1.7;
+}

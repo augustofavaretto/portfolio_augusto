@@ -1,0 +1,29 @@
+.af-skeleton {
+  display: block;
+  width: var(--sk-w, 100%);
+  height: var(--sk-h, 1em);
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-raised);
+}
+
+.af-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  animation: af-shimmer 1.4s infinite;
+}
+
+@keyframes af-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-skeleton::after {
+    animation: none;
+  }
+}

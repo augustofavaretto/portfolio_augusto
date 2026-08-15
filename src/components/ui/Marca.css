@@ -1,0 +1,18 @@
+/* Os arquivos da marca centralizam a arte (804 × 464) num quadrado de
+   1000 × 1000: 26,74% da altura e 9,78% da largura do arquivo são vazio.
+   Por isso quem manda no tamanho é --arte, a altura da arte em si — a caixa
+   cresce além dela e as margens negativas devolvem o vazio ao layout, senão
+   a marca empurraria o que está em volta e ficaria fora da margem da página. */
+.af-marca {
+  --arte: 30px;
+  --caixa: calc(var(--arte) / 0.46517);
+  width: var(--caixa);
+  height: var(--caixa);
+  /* O reset global dá max-width:100% a toda imagem. Aqui isso vira laço: a
+     largura do pai vem da imagem, as margens negativas encolhem o pai, e o
+     max-width reencolhe a imagem — a caixa deixa de ser quadrada, o arquivo
+     entra em letterbox e a arte sai menor que --arte. */
+  max-width: none;
+  margin-block: calc(var(--caixa) * -0.26742);
+  margin-inline: calc(var(--caixa) * -0.09779);
+}

@@ -1,0 +1,93 @@
+.af-timeline {
+  position: relative;
+}
+
+.af-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+.af-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 26px;
+  padding-bottom: 44px;
+}
+
+.af-tl-item:last-child {
+  padding-bottom: 0;
+}
+
+.af-tl-marker {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink-raised);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--violet-soft);
+  z-index: 1;
+}
+
+.af-tl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.af-tl-period {
+  font-size: 12px;
+  color: var(--violet-soft);
+}
+
+.af-tl-kind {
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.af-tl-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  margin: 0 0 3px;
+}
+
+.af-tl-org {
+  font-size: 13px;
+  color: var(--mist);
+  margin: 0 0 12px;
+}
+
+/* Entrada sem descrição termina aqui: a margem inferior viraria espaço morto
+   somado ao padding do item. */
+.af-tl-org:last-child {
+  margin-bottom: 0;
+}
+
+/* Sem max-width: quem define a largura é a coluna do grid, como em
+   .af-metodo-text. Com 62ch a descrição parava bem antes do fim da coluna e
+   sobrava um vão à direita, fora do ritmo do resto da página. */
+.af-tl-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--dim);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .af-tl-item {
+    gap: 18px;
+  }
+}

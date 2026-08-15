@@ -1,0 +1,90 @@
+.af-proc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.af-proc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 28px;
+  background: var(--ink-raised);
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+/* Filete em degradê que cresce de cima para baixo no hover. */
+.af-proc::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--grad);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s;
+}
+
+.af-proc:hover {
+  transform: translateY(-4px);
+  background: #2a2a44;
+}
+
+.af-proc:hover::before {
+  transform: scaleY(1);
+}
+
+.af-proc-num {
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.05);
+}
+
+.af-proc-title {
+  position: relative;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+  /* Reserva a área da marca-d'água: sem isto o título passa por baixo do
+     número e as duas camadas se misturam. */
+  padding-right: 44px;
+}
+
+.af-proc-text {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--dim);
+  margin: 0;
+}
+
+/* Sete itens em três colunas deixariam a última etapa sozinha ao lado de dois
+   vazios. Em largura total ela lê como epílogo — combina com ser a única
+   etapa posterior à entrega. Em 1 coluna a regra deixa de ter efeito, que é
+   o comportamento desejado. */
+.af-proc:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1080px) {
+  .af-proc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .af-proc-grid {
+    grid-template-columns: 1fr;
+  }
+}

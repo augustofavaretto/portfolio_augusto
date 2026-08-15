@@ -1,0 +1,58 @@
+.af-photo {
+  --slant: 34px;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink-raised);
+}
+
+/* O retrato fica na cor original, sem duotone e sem hover: a referência
+   entrava em preto e branco e só abria a cor no hover, o que escondia a foto
+   justamente de quem não usa mouse. O duotone segue só no estado vazio. */
+.af-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- estado vazio ---------- */
+.af-photo-vazio {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.af-photo-vazio::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  mix-blend-mode: color;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.af-photo-vazio svg {
+  width: 58%;
+  fill: rgba(255, 255, 255, 0.08);
+}
+
+.af-photo-vazio figcaption {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--mist);
+}
+
+.af-photo-vazio figcaption span {
+  display: block;
+  font-size: 11px;
+  color: var(--dim);
+  margin-top: 6px;
+}

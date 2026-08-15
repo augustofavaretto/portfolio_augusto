@@ -1,0 +1,123 @@
+.af-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--pad);
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    backdrop-filter 0.3s;
+}
+
+.af-nav.solid {
+  background: rgba(30, 30, 46, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.af-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.af-nav-list {
+  display: flex;
+  gap: 26px;
+}
+
+.af-nav-link {
+  position: relative;
+  padding-bottom: 3px;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  transition: color 0.25s;
+}
+
+.af-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 0;
+  background: var(--violet-soft);
+  transition: width 0.3s;
+}
+
+.af-nav-link:hover,
+.af-nav-link.on {
+  color: var(--white);
+}
+
+.af-nav-link.on::after {
+  width: 100%;
+}
+
+.af-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  color: var(--white);
+}
+
+.af-drawer {
+  position: fixed;
+  inset: 62px 0 auto 0;
+  z-index: 49;
+  display: grid;
+  gap: 2px;
+  padding: 0 var(--pad);
+  max-height: 0;
+  overflow: hidden;
+  background: var(--ink-deep);
+  /* Fechada a gaveta tem altura zero, mas a borda continua sendo pintada e
+     vira uma segunda linha logo abaixo da navegação. Só aparece quando abre. */
+  border-bottom: 1px solid transparent;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.af-drawer.on {
+  max-height: 340px;
+  padding: 18px var(--pad) 26px;
+  border-bottom-color: var(--line);
+}
+
+.af-drawer-link {
+  text-align: left;
+  font-size: 16px;
+  padding: 9px 0;
+  color: var(--mist);
+}
+
+.af-drawer-path {
+  color: var(--violet-soft);
+}
+
+@media (max-width: 720px) {
+  .af-nav-list {
+    display: none;
+  }
+
+  .af-burger {
+    display: inline-flex;
+  }
+}
+
+/* Acima de 720px o menu inteiro cabe na barra e a gaveta não tem como ser
+   aberta — não faz sentido ela existir na página. */
+@media (min-width: 721px) {
+  .af-drawer {
+    display: none;
+  }
+}

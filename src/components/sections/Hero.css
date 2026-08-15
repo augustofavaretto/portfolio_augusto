@@ -1,0 +1,137 @@
+.af-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 120px var(--pad) 90px;
+  overflow: hidden;
+}
+
+.af-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    420px circle at var(--gx, 60%) var(--gy, 35%),
+    rgba(102, 51, 229, 0.2),
+    transparent 65%
+  );
+}
+
+.af-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.af-h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(52px, 9vw, 108px);
+  /* Poppins Black desce 0,35em abaixo da base e sobe 0,7em acima dela: com
+     line-height 0.86 a perna do "g" de Augusto batia no topo de Favaretto.
+     1,1 dá folga real entre nome e sobrenome sem soltar demais o bloco. */
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 0 0 22px;
+}
+
+/* Também usada pelo título do contato (.af-cta-title). */
+.af-h1-grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* letter-spacing negativo desconta espaço depois do último caractere, então
+     a caixa do span acaba antes da tinta do glifo. Como background-clip: text
+     só pinta dentro da caixa, a direita da última letra ficava sem gradiente.
+     O padding devolve a folga sem mover o texto. */
+  padding-right: 0.08em;
+}
+
+.af-typed {
+  font-size: clamp(15px, 2vw, 19px);
+  color: var(--white);
+  margin: 0 0 22px;
+  min-height: 1.6em;
+}
+
+.af-typed-prefix {
+  color: var(--violet-soft);
+  margin-right: 8px;
+}
+
+.af-caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  background: var(--violet-soft);
+  vertical-align: -0.16em;
+  margin-left: 4px;
+  animation: af-blink 1.05s steps(2) infinite;
+}
+
+@keyframes af-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.af-hero-pitch {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--mist);
+  max-width: 46ch;
+  margin: 0 0 34px;
+}
+
+.af-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.af-hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1080px) {
+  .af-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .af-hero-right {
+    order: -1;
+  }
+
+  .af-mono {
+    width: min(72%, 340px);
+  }
+}
+
+@media (max-width: 720px) {
+  .af-hero {
+    padding-top: 104px;
+    min-height: auto;
+  }
+
+  .af-hero-cta .af-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

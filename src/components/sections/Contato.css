@@ -1,0 +1,199 @@
+.af-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.af-cta-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(36px, 5.4vw, 60px);
+  /* Mesma folga do nome no hero: com 0.92 as descidas da primeira linha
+     batiam no topo da segunda. */
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 0 0 20px;
+}
+
+.af-cta-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--mist);
+  margin: 0 0 30px;
+  max-width: 42ch;
+}
+
+.af-cta-direct {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.af-direct {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--white);
+  width: fit-content;
+  transition: color 0.2s;
+}
+
+.af-direct svg {
+  color: var(--violet-soft);
+}
+
+.af-direct:hover {
+  color: var(--violet-soft);
+}
+
+.af-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.af-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 9px 15px;
+  color: var(--mist);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+
+.af-social:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.af-form {
+  --slant: 30px;
+  padding: 34px 32px 36px;
+  background: var(--ink-raised);
+}
+
+.af-form-skel {
+  display: grid;
+  gap: 20px;
+}
+
+.af-form-skel > div {
+  display: grid;
+  gap: 8px;
+}
+
+/* Honeypot: fora da tela, fora da tabulação e fora do leitor de tela.
+   display:none seria detectável demais — bot bom ignora campo escondido
+   assim. Deslocar para fora do viewport deixa o campo "real" no DOM. */
+.af-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.af-form-msg {
+  display: block;
+  font-size: 12.5px;
+  margin: 14px 0 0;
+  min-height: 1.2em;
+}
+
+.af-form-msg .ok {
+  color: var(--violet-soft);
+}
+
+.af-form-msg .err {
+  color: #ff7a7a;
+}
+
+/* ---------- confirmação de envio ----------
+   <dialog> aberto por showModal(). O navegador cuida da camada de topo, do
+   backdrop, do foco preso dentro da caixa e do Escape; aqui só desfazemos o
+   estilo padrão do elemento e vestimos a marca. */
+
+.af-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  /* Larga o bastante para a frase mais longa da confirmação caber numa linha:
+     abaixo disso ela quebra e vira uma quarta linha solta, desalinhando as
+     três quebras pedidas. */
+  width: min(470px, calc(100vw - 40px));
+}
+
+.af-modal::backdrop {
+  background: rgba(10, 10, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.af-modal-caixa {
+  --slant: 30px;
+  padding: 38px 34px 34px;
+  background: var(--ink-raised);
+  box-shadow: 0 30px 70px -30px rgba(92, 0, 211, 0.9);
+  text-align: center;
+}
+
+.af-modal[open] .af-modal-caixa {
+  animation: af-modal-entra 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes af-modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.af-modal-icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: var(--white);
+}
+
+.af-modal-titulo {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+
+.af-modal-texto {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--mist);
+  margin: 0 0 26px;
+}
+
+/* Em tela estreita a caixa já ocupa quase toda a largura, então o respiro
+   lateral é o que sobra para segurar as três quebras da confirmação. */
+@media (max-width: 540px) {
+  .af-modal-caixa {
+    padding: 32px 22px 28px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .af-contact {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}

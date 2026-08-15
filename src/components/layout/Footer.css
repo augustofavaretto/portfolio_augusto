@@ -1,0 +1,23 @@
+.af-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 34px var(--pad);
+  background: var(--ink-deep);
+}
+
+.af-footer p {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin: 0;
+}
+
+/* 22px de arte equivale à altura de caixa alta do "AF" tipográfico que estava
+   aqui em 21px — a marca troca de desenho sem mudar de peso no rodapé. */
+.af-footer-brand {
+  --arte: 22px;
+}

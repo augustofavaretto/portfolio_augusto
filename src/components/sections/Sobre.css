@@ -1,0 +1,87 @@
+.af-about {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) 1fr;
+  gap: 54px;
+  align-items: start;
+}
+
+.af-about-body {
+  display: grid;
+  gap: 40px;
+}
+
+.af-about-texto {
+  display: grid;
+  gap: 20px;
+}
+
+/* Sem max-width: o parágrafo ocupa a coluna inteira para a borda direita
+   justificada bater com a dos cards de estatística logo abaixo. Custa medida
+   de linha longa (90 caracteres a 1400px) em troca desse alinhamento. */
+.af-about-text {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--mist);
+  margin: 0;
+  text-align: justify;
+  /* Nenhuma palavra quebrada no fim da linha. O custo é espaço maior entre
+     palavras em algumas linhas: DM Mono é monoespaçada, então a justificação
+     só tem os espaços para distribuir a sobra. */
+  hyphens: none;
+}
+
+/* DM Mono não tem peso 700 — o Google Fonts serve 400 e 500. O navegador
+   sintetiza o negrito, e no traço reto dessa fonte o resultado sai limpo.
+   Em cima do --mist o sintético parece borrado, não pesado: por isso todo
+   destaque desta seção sobe junto para --white. */
+.af-about-cta,
+.af-about-text strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* auto-fit, e não repeat(3): o número de estatísticas vem do banco. Com três
+   colunas fixas, tirar uma linha deixaria um vão no fim da faixa. */
+.af-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.af-stat {
+  padding: 20px 22px;
+  background: var(--ink-raised);
+  border-left: 2px solid var(--violet);
+}
+
+.af-stat-value {
+  display: block;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: -0.04em;
+}
+
+.af-stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+@media (max-width: 1080px) {
+  .af-about {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .af-about > .rv:first-child {
+    max-width: 330px;
+  }
+}
+
+@media (max-width: 720px) {
+  .af-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+/* ------------------------------------------------------------------ *
+ *  TOKENS DA MARCA
+ *  Os valores abaixo vêm da marca registrada. Não ajustar, não trocar
+ *  por equivalente aproximado.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --ink: #1e1e2e;         /* fundo principal        */
+  --ink-deep: #16161f;    /* rodapé, campos de form */
+  --ink-raised: #24243a;  /* cards                  */
+  --purple: #5c00d3;      /* acento primário        */
+  --violet: #6633e5;      /* topo do degradê        */
+  --white: #ffffff;
+  --mist: rgba(255, 255, 255, 0.58);  /* corpo de texto  */
+  --dim: rgba(255, 255, 255, 0.52);   /* texto auxiliar  */
+  --line: rgba(255, 255, 255, 0.09);  /* divisórias      */
+  --grad: linear-gradient(150deg, #6633e5 0%, #5c00d3 100%);
+  --slant: 18px;          /* corte diagonal da marca */
+
+  /* ---------------------------------------------------------------- *
+   *  Derivado, não substituto.
+   *  Sobre --ink, os roxos da marca medem 1,87:1 (--purple) e 2,48:1
+   *  (--violet) — abaixo dos 4,5:1 exigidos para texto pequeno e dos
+   *  3:1 exigidos para elemento de interface. Como preenchimento eles
+   *  seguem intocados (branco sobre --purple dá 8,76:1); este tom só
+   *  entra onde o roxo vira texto miúdo, ícone ou contorno de foco.
+   * ---------------------------------------------------------------- */
+  --violet-soft: #9b84f7; /* 5,50:1 sobre --ink */
+
+
+  --display: 'arboria', 'Poppins', system-ui, sans-serif;
+  --mono: 'DM Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --pad: clamp(20px, 5vw, 88px);
+}

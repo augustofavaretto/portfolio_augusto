@@ -1,0 +1,84 @@
+.af-metodo {
+  display: grid;
+  gap: 4px;
+}
+
+.af-metodo-item {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  transition: background 0.3s;
+}
+
+.af-metodo-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.af-metodo-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* A cor sólida vem primeiro e o vazado só entra dentro do @supports.
+   -webkit-text-stroke não é padrão: onde não houver suporte, um
+   `color: transparent` incondicional deixaria o número invisível. */
+.af-metodo-num {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 62px;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--violet-soft);
+  transition: color 0.35s;
+}
+
+@supports (-webkit-text-stroke: 1px currentColor) {
+  .af-metodo-num {
+    color: transparent;
+    -webkit-text-stroke: 1.4px var(--violet-soft);
+  }
+}
+
+.af-metodo-item:hover .af-metodo-num {
+  color: var(--violet-soft);
+}
+
+.af-metodo-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  margin: 4px 0 10px;
+}
+
+.af-metodo-name svg {
+  color: var(--violet-soft);
+  flex-shrink: 0;
+}
+
+/* Sem max-width: quem define a largura é a coluna do grid, então a borda
+   direita do parágrafo cai junto com a divisória do item. Com 68ch o texto
+   parava bem antes da linha e sobrava um vão à direita. */
+.af-metodo-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--dim);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .af-metodo-item {
+    grid-template-columns: 62px 1fr;
+    gap: 16px;
+    padding: 22px 0;
+  }
+
+  .af-metodo-num {
+    font-size: 40px;
+  }
+}
